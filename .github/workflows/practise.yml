@@ -9,3 +9,8 @@ jobs:
       - name: say Hello
         run: echo "Hello from Github actions"
         
+  Bye:
+    runs-on: ubunut-latest
+    steps:
+      - name: say Bye
+        run: echo "bye from Github actions"
