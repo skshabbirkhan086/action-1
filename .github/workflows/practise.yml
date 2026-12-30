@@ -14,8 +14,19 @@ jobs:
       - name: Printing environment variable
         run: echo "the app name is $APP_NAME"
       
+      - name: print secret
+        run: echo " my secret is ${{ Secrets.MY_FILM }} "
+
       - name: Printing Secrets from github repository
-        run: echo "my favourite movie is ${{ secrets.MY_FILM }}"
+        run: echo "my favourite movie is  "
+        env:
+          MY_FILM1: ${{ Secrets.MY_FILM}}
+      
+      - name: print film
+        run: echo $MY_FILM1
+
+        
+
 
   Bye:
     runs-on: ubuntu-latest
