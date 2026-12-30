@@ -1,12 +1,13 @@
-FROM golang:1.25 AS builder
 
-WORKDIR /app
-COPY . .
-RUN go build -o server .
+FROM nginx:latest
 
-FROM debian:bookworm-slim
+LABEL maintainer="devops-practice"
 
-WORKDIR /app
-COPY --from=builder /app/server ./server
+RUN apt-get update && \
+    apt-get install -y curl vim wget net-tools
 
-CMD ["./server"]
+COPY index.html /usr/share/nginx/html/index.html
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]
