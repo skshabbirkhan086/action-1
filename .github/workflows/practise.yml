@@ -10,7 +10,7 @@ jobs:
         run: echo "Hello from Github actions"
         
   Bye:
-    runs-on: ubunut-latest
+    runs-on: ubuntu-latest
     needs: hello
     steps:
       - name: say Bye
