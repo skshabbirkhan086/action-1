@@ -1,0 +1,12 @@
+name: this workflow is for practising github actions
+on:
+    workflow_dispatch:
+jobs:
+    info:
+        runs-on: ubuntu-latest
+        steps:
+            - name: first step is to check who the user is
+              run: whoami
+            
+            - name: find out which branch is it
+              run: echo " the branch is ${{ github.ref }}"
