@@ -11,6 +11,7 @@ jobs:
         
   Bye:
     runs-on: ubunut-latest
+    needs: hello
     steps:
       - name: say Bye
         run: echo "bye from Github actions"
