@@ -5,9 +5,14 @@ on:
 jobs:
   hello:
     runs-on: ubuntu-latest
+    env:
+      APP_NAME: shabbir
     steps:
       - name: say Hello
         run: echo "Hello from Github actions"
+
+      - name: Printing environment variable
+        run: echo "the app name is $APP_NAME"
         
   Bye:
     runs-on: ubuntu-latest
